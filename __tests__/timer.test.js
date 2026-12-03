@@ -21,6 +21,15 @@ describe('timer', () => {
     expect(typeof startTimer).toBe('function');
   });
 
+  test('displays initial timer immediately when started while active', () => {
+    document.body.innerHTML = '<div id="timer"></div>';
+    const timerDisplay = document.getElementById('timer');
+    gameState.timer = 45;
+    gameState.timerActive = true;
+    startTimer(gameState, timerDisplay, () => {});
+    expect(timerDisplay.textContent).toBe('Time: 45s');
+  });
+
   test('the timer decrements every second when started', (done) => {
     document.body.innerHTML = '<div id="timer"></div>';
     const timerDisplay = document.getElementById('timer');
