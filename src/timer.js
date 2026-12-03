@@ -5,54 +5,60 @@ import { announce } from './utils.js';
 const ANNOUNCEMENT_POINTS = new Set([30, 10]);
 
 function hasOpenModal() {
-    return typeof document !== 'undefined' && document.querySelector('.modal:not(.hidden)') !== null;
+  return typeof document !== 'undefined' && document.querySelector('.modal:not(.hidden)') !== null;
 }
 
 export function startTimer(gameState, timerDisplay, handleLevelLose) {
-    clearInterval(gameState.timerInterval);
-    const announcedPoints = new Set();
+  clearInterval(gameState.timerInterval);
+  const announcedPoints = new Set();
 
-    gameState.timerInterval = setInterval(() => {
-        if (!gameState.timerActive) return;
+  if (gameState.timerActive) {
+    updateTimerDisplay(timerDisplay, gameState.timer);
+  }
 
-        gameState.timer = Math.max(0, gameState.timer - 1);
-        updateTimerDisplay(timerDisplay, gameState.timer);
+  gameState.timerInterval = setInterval(() => {
+    if (!gameState.timerActive) return;
 
-        if (
-            ANNOUNCEMENT_POINTS.has(gameState.timer) &&
-            !announcedPoints.has(gameState.timer) &&
-            !gameState.levelComplete &&
-            !hasOpenModal()
-        ) {
-            announcedPoints.add(gameState.timer);
-            announce(`${gameState.timer} seconds left`);
-        }
+    gameState.timer = Math.max(0, gameState.timer - 1);
+    updateTimerDisplay(timerDisplay, gameState.timer);
 
-        if (gameState.timer === 0) {
-            clearInterval(gameState.timerInterval);
-            gameState.timerActive = false;
+    if (
+      ANNOUNCEMENT_POINTS.has(gameState.timer) &&
+      !announcedPoints.has(gameState.timer) &&
+      !gameState.levelComplete &&
+      !hasOpenModal()
+    ) {
+      announcedPoints.add(gameState.timer);
+      announce(`${gameState.timer} seconds left`);
+    }
 
-            // A move started before the deadline owns its outcome. Let it
-            // finish resolving before deciding whether the level was won.
-            if (!gameState.isResolving && !gameState.levelComplete && typeof handleLevelLose === 'function') {
-                handleLevelLose();
-            }
-        }
-    }, 1000);
+    if (gameState.timer === 0) {
+      clearInterval(gameState.timerInterval);
+      gameState.timerActive = false;
+
+      // A move started before the deadline owns its outcome. Let it
+      // finish resolving before deciding whether the level was won.
+      if (!gameState.isResolving && !gameState.levelComplete && typeof handleLevelLose === 'function') {
+        handleLevelLose();
+      }
+    }
+  }, 1000);
 }
 
 export function stopTimer(gameState) {
-    clearInterval(gameState.timerInterval);
-    gameState.timerInterval = null;
+  clearInterval(gameState.timerInterval);
+  gameState.timerInterval = null;
 }
 
 // Pauses the countdown while a modal is open. Returns whether it was running.
 export function pauseTimerForModal(gameState) {
-    const wasRunning = !gameState.levelComplete && gameState.timerActive;
-    if (wasRunning) gameState.timerActive = false;
-    return wasRunning;
+  const wasRunning = !gameState.levelComplete && gameState.timerActive;
+  if (wasRunning) gameState.timerActive = false;
+  return wasRunning;
 }
 
 export function resumeTimerAfterModal(gameState, wasRunning) {
-    if (wasRunning && !gameState.levelComplete) gameState.timerActive = true;
+  if (wasRunning && !gameState.levelComplete) {
+    gameState.timerActive = true;
+  }
 }
