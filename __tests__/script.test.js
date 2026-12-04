@@ -50,6 +50,16 @@ describe('script.js entry point', () => {
 
   beforeAll(async () => {
     loadRealPage();
+    // jsdom renders <dialog>, but does not implement its open/close methods.
+    const dialog = byId('confirmRestartGameDialog');
+    if (dialog) {
+      dialog.showModal = () => { dialog.open = true; };
+      dialog.close = (value = '') => {
+        dialog.open = false;
+        dialog.returnValue = value;
+        dialog.dispatchEvent(new Event('close'));
+      };
+    }
     gc = await import('../src/gameController.js');
     await import('../src/script.js');
     document.dispatchEvent(new Event('DOMContentLoaded'));
@@ -74,8 +84,27 @@ describe('script.js entry point', () => {
     expect(gc.continueGame).toHaveBeenCalledTimes(1);
   });
 
-  test('Restart Game goes back to the beginning', () => {
+  test('Restart Game asks first, with a safe default and focus restored on cancel', () => {
+    const trigger = byId('restartGameBtn');
+    trigger.classList.remove('hidden');
+    trigger.click();
+    expect(gc.restartGameFromBeginning).not.toHaveBeenCalled();
+
+    const dialog = byId('confirmRestartGameDialog');
+    const cancel = byId('keepProgressBtn');
+    expect(dialog.open).toBe(true);
+    expect(document.activeElement).toBe(cancel);
+
+    cancel.click();
+    expect(dialog.open).toBe(false);
+    expect(gc.restartGameFromBeginning).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  test('only Start again restarts the game from the beginning', () => {
     byId('restartGameBtn').click();
+    byId('startAgainBtn').click();
+    expect(byId('confirmRestartGameDialog').open).toBe(false);
     expect(gc.restartGameFromBeginning).toHaveBeenCalledTimes(1);
   });
 
