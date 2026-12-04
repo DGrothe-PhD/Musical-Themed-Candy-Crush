@@ -88,9 +88,26 @@ function bindEvents() {
     });
   }
 
-  // Restart Game button event
-  if (dom.restartGameBtn) {
-    dom.restartGameBtn.addEventListener('click', restartGameFromBeginning);
+  // Restarting from the menu clears the save, so ask first.
+  const restartGameDialog = document.getElementById('confirmRestartGameDialog');
+  const keepProgressBtn = document.getElementById('keepProgressBtn');
+  const startAgainBtn = document.getElementById('startAgainBtn');
+  if (dom.restartGameBtn && restartGameDialog && keepProgressBtn && startAgainBtn) {
+    dom.restartGameBtn.addEventListener('click', () => {
+      if (restartGameDialog.open) return;
+      restartGameDialog.returnValue = '';
+      restartGameDialog.showModal();
+      keepProgressBtn.focus();
+    });
+    keepProgressBtn.addEventListener('click', () => restartGameDialog.close());
+    startAgainBtn.addEventListener('click', () => restartGameDialog.close('restart'));
+    restartGameDialog.addEventListener('close', () => {
+      if (restartGameDialog.returnValue === 'restart') {
+        restartGameFromBeginning();
+      } else {
+        dom.restartGameBtn.focus();
+      }
+    });
   }
 
   // Restart modal events

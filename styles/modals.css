@@ -115,6 +115,37 @@
   margin: 20px 0 0;
 }
 
+#confirmRestartGameDialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+#confirmRestartGameDialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+#confirmRestartGameDialog h2 {
+  margin-bottom: 12px;
+  color: var(--color-primary);
+}
+
+#confirmRestartGameDialog p {
+  margin-bottom: 16px;
+}
+
+#confirmRestartGameDialog button {
+  margin: 4px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+
+#startAgainBtn {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
 /* =========================
    MODAL CUSTOMIZATION & BUTTONS
    ========================= */
