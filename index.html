@@ -101,10 +101,10 @@
         </div>
 
         <!-- RESTART LEVEL MODAL -->
-        <div id="restartLevelModal" class="modal hidden">
+        <div id="restartLevelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="restartLevelTitle">
             <div class="modal-content" style="text-align:center;">
                 <button id="closeRestartModal" class="close" aria-label="Close">&times;</button>
-                <h2>Restart Level?</h2>
+                <h2 id="restartLevelTitle">Restart Level?</h2>
                 <p>Are you sure you want to restart this level?</p>
                 <button id="confirmRestartBtn">Yes, Restart</button>
                 <button id="cancelRestartBtn">Cancel</button>
@@ -112,10 +112,10 @@
         </div>
 
         <!-- NEXT LEVEL MODAL -->
-        <div id="nextLevelModal" class="modal hidden">
+        <div id="nextLevelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nextLevelTitle">
             <div class="modal-content" style="text-align:center;">
                 <button id="closeNextLevelModal" class="close" aria-label="Close">&times;</button>
-                <h2>Level Complete!</h2>
+                <h2 id="nextLevelTitle">Level Complete!</h2>
                 <p>Congratulations! Ready for the next challenge?</p>
                 <p id="levelBonus" class="level-bonus"></p>
                 <button id="confirmNextLevelBtn">Next Level</button>
