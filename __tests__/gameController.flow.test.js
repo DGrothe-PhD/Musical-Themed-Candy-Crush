@@ -131,7 +131,7 @@ describe('gameController flow', () => {
     dom.scoreDisplay = el(true);
     dom.timerDisplay = el(true);
     dom.livesDisplay = el();
-    dom.totalScoreDisplay = el(true);
+    dom.saveFailedNotice = el(true);
     dom.objectiveCounters = el();
     dom.highScoreDisplay = el(true);
     dom.highestLevelDisplay = el(true);
@@ -352,7 +352,7 @@ describe('gameController flow', () => {
     ['timer is not a number', (s) => { s.timer = NaN; }],
     ['objectives do not match the level', (s) => { s.objectives = { alphaLeft: 1 }; }],
     ['objectives are missing', (s) => { delete s.objectives; }],
-  ])('continueGame starts a new game and says so when %s', (_name, damage) => {
+    ])('continueGame starts a new game and says so when %s', (_name, damage) => {
     const save = goodSave();
     damage(save);
     storageMock.loadGameProgress.mockReturnValueOnce(save);
@@ -360,6 +360,9 @@ describe('gameController flow', () => {
     expect(gameState.level).toBe(1);
     expect(gameState.lives).toBe(INITIAL_LIVES);
     expect(storageMock.clearGameProgress).toHaveBeenCalled();
+    // 👇 paste the two lines HERE
+    expect(dom.saveFailedNotice.textContent).toBe("Your saved game couldn't be loaded, so a new game was started.");
+    expect(dom.saveFailedNotice.classList.contains('hidden')).toBe(false);
   });
 
   test.each([

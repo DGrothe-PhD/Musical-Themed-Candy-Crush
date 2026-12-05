@@ -243,17 +243,20 @@ function getCurrentBoardState() {
 
 let saveFailureShown = false;
 let saveFailureTimeout = null;
-
-function reportSaveFailureOnce() {
-  if (saveFailureShown) return;
-  saveFailureShown = true;
-  const message = "Couldn't save your progress. Your browser may be blocking storage.";
+function showNotice(message) {
   announce(message);
   if (dom.saveFailedNotice) {
+    dom.saveFailedNotice.textContent = message;
     showElement(dom.saveFailedNotice);
     clearTimeout(saveFailureTimeout);
     saveFailureTimeout = setTimeout(() => hideElement(dom.saveFailedNotice), 5000);
   }
+}
+
+function reportSaveFailureOnce() {
+  if (saveFailureShown) return;
+  saveFailureShown = true;
+  showNotice("Couldn't save your progress. Your browser may be blocking storage.");
 }
 
 export function autoSaveProgress() {
@@ -338,7 +341,7 @@ export function continueGame() {
   // A damaged or outdated save must never break the game
   if (!isValidSaveExceptBoard(savedProgress)) {
     startGame();
-    announce("Your saved game couldn't be loaded, so a new game was started.");
+    showNotice("Your saved game couldn't be loaded, so a new game was started.");
     return;
   }
 
