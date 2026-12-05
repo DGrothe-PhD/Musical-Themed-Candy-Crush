@@ -60,3 +60,6 @@ export const congratsHomeBtn = document.getElementById('congratsHomeBtn');
 export const otherTabModal = document.getElementById('otherTabModal');
 export const otherTabUseThisBtn = document.getElementById('otherTabUseThisBtn');
 export const otherTabGoHomeBtn = document.getElementById('otherTabGoHomeBtn');
+
+// Save notice
+export const saveFailedNotice = document.getElementById('saveFailedNotice');
