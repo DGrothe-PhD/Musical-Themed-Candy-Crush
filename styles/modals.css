@@ -15,9 +15,13 @@
   background-color: rgba(0,0,0,0.4);
   align-items: flex-start;
   justify-content: center;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
 }
+
 
 .modal-content {
   background: linear-gradient(180deg, #ffffff 0%, #f0edff 100%);

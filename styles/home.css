@@ -347,10 +347,14 @@ h1 {
   }
  
   .container.game-active {
-    margin: 0;
-    padding: 0;
-    overflow-y: auto;
-  }
+  margin: 0;
+  padding: max(0px, env(safe-area-inset-top))
+           max(0px, env(safe-area-inset-right))
+           max(0px, env(safe-area-inset-bottom))
+           max(0px, env(safe-area-inset-left));
+  overflow-y: auto;
+  box-sizing: border-box;
+}
  
   h1 {
     font-size: clamp(2rem, 10vw, 2.8rem);
@@ -581,12 +585,16 @@ h1 {
   color: #8a1c1c;
 }
 
+
 .save-failed-notice {
   position: fixed;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  max-width: calc(100% - 32px);
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: none;
+  max-width: 100%;
+  width: max-content;
+  margin: 0 auto;
   padding: 10px 16px;
   border-radius: 8px;
   background: #8a1c1c;
@@ -594,7 +602,9 @@ h1 {
   text-align: center;
   font-size: 0.95rem;
   z-index: 1000;
+  box-sizing: border-box;
 }
+
 
 .timer-setting {
   max-width: 320px;
