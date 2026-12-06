@@ -29,6 +29,12 @@ html, body {
     overflow: auto;
 }
 
+
+
+/* Global box sizing */
+body {
+    box-sizing: border-box;
+}
 /* 3. Links */
 a {
     color: inherit;
@@ -88,4 +94,3 @@ a:focus {
         display: none;
     }
 }
-
