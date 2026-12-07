@@ -50,14 +50,17 @@
   flex-direction: column;
   width: 100%;
   min-height: 100dvh;
-  min-height: 100dvh;
   margin: 0;
-  padding: 0;
+  padding: max(0px, env(safe-area-inset-top))
+           max(0px, env(safe-area-inset-right))
+           max(0px, env(safe-area-inset-bottom))
+           max(0px, env(safe-area-inset-left));
+  box-sizing: border-box;
   gap: 0;
   overflow: hidden;
-  position: fixed;
   background: linear-gradient(180deg, #f6f6fa 0%, #ede0ff 60%, #e8deff 100%);
 }
+
 
 /* Hide home elements when game is active */
 .container.game-active .home-top,

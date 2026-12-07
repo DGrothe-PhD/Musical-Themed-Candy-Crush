@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="title" content="Musical Match Saga - A Music-Themed Match-3 Puzzle Game">
     <meta name="description" content="Swap instruments to make matches in this free music match-3 puzzle game. Beat 20 levels against the clock on desktop or mobile.">
     <meta name="keywords" content="musical match three game, music-themed puzzle, match-3, musical symbols, casual gaming">
+        <link rel="canonical" href="https://hannahro15.github.io/Musical-Match-Saga/">
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/home.css">
     <link rel="stylesheet" href="styles/game.css">
@@ -108,8 +109,10 @@
                 <button id="closeRestartModal" class="close" aria-label="Close">&times;</button>
                 <h2 id="restartLevelTitle">Restart Level?</h2>
                 <p>Are you sure you want to restart this level?</p>
-                <button id="confirmRestartBtn">Yes, Restart</button>
-                <button id="cancelRestartBtn">Cancel</button>
+                <div class="modal-actions">
+                    <button id="confirmRestartBtn">Yes, Restart</button>
+                    <button id="cancelRestartBtn">Cancel</button>
+                </div>
             </div>
         </div>
 
@@ -120,6 +123,11 @@
                 <h2 id="nextLevelTitle">Level Complete!</h2>
                 <p>Congratulations! Ready for the next challenge?</p>
                 <p id="levelBonus" class="level-bonus"></p>
+                <p id="levelNewBest" class="new-best hidden">New best score!</p>
+                <div class="modal-actions">
+                    <button id="confirmNextLevelBtn">Next Level</button>
+                    <button id="cancelNextLevelBtn">Cancel</button>
+                </div>
                 <button id="confirmNextLevelBtn">Next Level</button>
                 <button id="cancelNextLevelBtn">Cancel</button>
             </div>
@@ -132,8 +140,10 @@
                 <p>You've run out of lives!</p>
                 <p id="gameOverFinalScore" style="font-size: 1.3em; font-weight: 600; color: #6c5ce7; margin: 15px 0;">Total Score: 0</p>
                 <p id="gameOverNewBest" class="new-best hidden">New best score!</p>
-                <button id="gameOverPlayAgainBtn">Play Again</button>
-                <button id="gameOverHomeBtn">Home</button>
+                <div class="modal-actions">
+                    <button id="gameOverPlayAgainBtn">Play Again</button>
+                    <button id="gameOverHomeBtn">Home</button>
+                </div>
             </div>
         </div>
 
@@ -146,8 +156,10 @@
                 <p id="congratsBonus" class="level-bonus"></p>
                 <p id="congratsNewBest" class="new-best hidden">New best score!</p>
                 <p>Would you like to play again or go back to the home screen?</p>
-                <button id="congratsPlayAgainBtn">Play Again</button>
-                <button id="congratsHomeBtn">Home</button>
+                <div class="modal-actions">
+                    <button id="congratsPlayAgainBtn">Play Again</button>
+                    <button id="congratsHomeBtn">Home</button>
+                </div>
             </div>
         </div>
 
@@ -176,8 +188,10 @@
                 <button id="closeConfirmHomeModal" class="close" aria-label="Close">&times;</button>
                 <h2 id="confirmHomeTitle">Return to Home?</h2>
                 <p>Are you sure you want to save the game and return later?</p>
-                <button id="confirmHomeBtn">Yes, Save and Return</button>
-                <button id="cancelHomeBtn">Cancel</button>
+                <div class="modal-actions">
+                    <button id="confirmHomeBtn">Yes, Save and Return</button>
+                    <button id="cancelHomeBtn">Cancel</button>
+                </div>
             </div>
         </div>
 
@@ -195,8 +209,10 @@
             <div class="modal-content" style="text-align:center;">
                 <h2 id="otherTabTitle">Game changed in another tab</h2>
                 <p>This game was changed in another tab.</p>
-                <button id="otherTabUseThisBtn">Use this tab</button>
-                <button id="otherTabGoHomeBtn">Go home</button>
+                <div class="modal-actions">
+                    <button id="otherTabUseThisBtn">Use this tab</button>
+                    <button id="otherTabGoHomeBtn">Go home</button>
+                </div>
             </div>
         </div>
 

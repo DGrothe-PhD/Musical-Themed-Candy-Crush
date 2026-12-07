@@ -1,11 +1,28 @@
 // levelOutcomes.js - Handles win/lose outcomes for levels
 import { gameState } from './gameState.js';
 import { LEVELS } from './levels.js';
-import { saveHighScore, saveHighestLevel, clearGameProgress, saveLevelStart } from './storage.js';
+import { getHighScore, saveHighScore, saveHighestLevel, clearGameProgress, saveLevelStart } from './storage.js';
 import { announce, formatScore } from './utils.js';
 import { stopTimer } from './timer.js';
 import { MOVE_BONUS, TIME_BONUS } from './constants.js';
 import { updateLivesDisplay, updateScoreDisplay, updateTotalScoreDisplay } from './ui.js';
+
+// The Best Score from when the current game started. Best Score is now saved
+// after every level won, so by the end of a game it already holds this run's
+// score. This lets Game Over and Congratulations still say "New best score!".
+let bestScoreAtStart = null;
+
+export function resetBestScoreAtStart() {
+    bestScoreAtStart = null;
+}
+
+// Call before saving a score. A new game starts at level 1, and nothing in a
+// game changes the saved best before its first level win, so level 1 refreshes it.
+function rememberBestScore() {
+    if (bestScoreAtStart === null || gameState.level === 1) {
+        bestScoreAtStart = getHighScore();
+    }
+}
 
 // Show the "New best score!" line of a result modal only when a record was set.
 function toggleNewBest(id, isNewBest) {
@@ -51,14 +68,20 @@ export function handleLevelWin() {
     const isFinalLevel = gameState.level >= LEVELS.length;
     const bonus = applyWinBonus();
 
+    // gameState.totalScore is already kept live in sync with each
+    // match's score gain (see boardController.js's
+    // updateScoreAndObjectives), so it already includes gameState.score.
+    // Save the best score after every level won, not only the last.
+    rememberBestScore();
+    const beatBest = saveHighScore(gameState.totalScore);
+
     if (isFinalLevel) {
-        // gameState.totalScore is already kept live in sync with each
-        // match's score gain (see boardController.js's
-        // updateScoreAndObjectives), so it already includes gameState.score.
         const finalScore = gameState.totalScore;
         gameState.score = 0;
 
-        const isNewBest = saveHighScore(finalScore);
+        // The score is already saved, so compare with the best from the start.
+        const isNewBest = finalScore > bestScoreAtStart;
+        resetBestScoreAtStart();
         saveHighestLevel(LEVELS.length);
         clearGameProgress();
 
@@ -85,9 +108,11 @@ export function handleLevelWin() {
     const nextLevelModal = document.getElementById('nextLevelModal');
     const confirmNextLevelBtn = document.getElementById('confirmNextLevelBtn');
     showBonus('levelBonus', bonus.text);
+    toggleNewBest('levelNewBest', beatBest);
     if (nextLevelModal) nextLevelModal.classList.remove('hidden');
     if (confirmNextLevelBtn) confirmNextLevelBtn.classList.remove('hidden');
-    announce(`Level ${gameState.level} complete!${bonus.spoken}${bonus.spoken && bonus.text} Ready for the next challenge.`);
+    announce(`Level ${gameState.level} complete!${bonus.spoken}${bonus.spoken && bonus.text}` +
+        `${beatBest ? ` New best score: ${formatScore(gameState.totalScore)}!` : ''} Ready for the next challenge.`);
 }
 
 export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
@@ -107,12 +132,16 @@ export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
     // If out of lives, show game over modal instead of restart modal
     if (gameState.lives <= 0) {
         // gameState.totalScore already includes gameState.score — see the
-        // matching comment in the final-level branch of handleLevelWin above.
+        // matching comment in handleLevelWin above.
         const finalScore = gameState.totalScore;
         gameState.score = 0;
 
-        // Save high score if it's a new record and clear saved progress
-        const isNewBest = saveHighScore(finalScore);
+        // Save the score if it's a record. Earlier levels may have saved it
+        // already, so compare with the best from when the game started.
+        rememberBestScore();
+        saveHighScore(finalScore);
+        const isNewBest = finalScore > bestScoreAtStart;
+        resetBestScoreAtStart();
         clearGameProgress();
 
         const gameOverModal = document.getElementById('gameOverModal');
