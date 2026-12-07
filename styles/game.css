@@ -1,4 +1,13 @@
 /* =========================
+   SHARED BOARD WIDTH
+   One value for the board and the top bar, so they always match.
+   ========================= */
+
+:root {
+  --board-max-width: 420px;
+}
+
+/* =========================
    GAME BOARD & CELLS
    ========================= */
 
@@ -22,8 +31,8 @@
   grid-template-columns: repeat(7, 1fr);
   grid-template-rows: repeat(7, 1fr);
   gap: 4px;
-  width: min(90vw, 90vh, 420px);
-  height: min(90vw, 90vh, 420px);
+  width: min(90vw, 90vh, var(--board-max-width));
+  height: min(90vw, 90vh, var(--board-max-width));
   margin: 30px auto 25px auto;
   padding: 0;
   position: relative;
@@ -168,6 +177,17 @@
   flex-shrink: 0;
   height: auto;
   min-height: unset;
+}
+
+/* The purple bar stays full width. Its contents are limited to the
+   board's width and centred, so the level name, Home button, objectives
+   and scores line up with the board. On screens narrower than the board's
+   maximum width this is simply 100% wide, so phones look the same. */
+.top-bar-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--board-max-width);
+  margin: 0 auto;
 }
 
 .top-bar-custom {
