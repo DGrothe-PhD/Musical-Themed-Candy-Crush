@@ -58,6 +58,15 @@ export function showMenu() {
   
   // Show/hide continue button, restart button, and play button based on saved progress
   const savedProgress = loadGameProgress();
+  if (dom.continueDetail) {
+    if (isValidSaveExceptBoard(savedProgress)) {
+      const livesLabel = savedProgress.lives === 1 ? 'life' : 'lives';
+      dom.continueDetail.textContent =
+        `Level ${savedProgress.level} · ${savedProgress.lives} ${livesLabel}`;
+    } else {
+      dom.continueDetail.textContent = '';
+    }
+  }
   if (savedProgress) {
     // If there's saved progress, show Continue and Restart, hide Play
     if (dom.continueButton) {
