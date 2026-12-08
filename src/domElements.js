@@ -3,6 +3,7 @@
 // Menu elements
 export const playButton = document.getElementById('playBtn');
 export const continueButton = document.getElementById('continueBtn');
+export const continueDetail = document.getElementById('continueDetail');
 export const restartGameBtn = document.getElementById('restartGameBtn');
 export const howToPlayBtn = document.getElementById('howToPlayBtn');
 export const homeBtn = document.getElementById('homeBtn');

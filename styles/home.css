@@ -254,6 +254,24 @@ h1 {
 #continueBtn .continue-icon {
   font-size: 1.4em;
 }
+
+#continueBtn {
+  flex-direction: column;
+  gap: 4px;
+}
+
+#continueBtn .continue-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+}
+
+#continueBtn .continue-detail {
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: normal;
+}
  
 /* Hover */
 #playBtn:hover,

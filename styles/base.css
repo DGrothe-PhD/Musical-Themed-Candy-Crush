@@ -20,6 +20,7 @@ body {
     align-items: center;
     max-height: 100vh;
     margin: 0;
+     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html, body {
@@ -49,7 +50,7 @@ img {
 }
 
 /* 5. Buttons */
-button {
+button, select, input {
     font-family: inherit;
 }
 
