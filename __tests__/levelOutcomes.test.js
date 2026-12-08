@@ -532,6 +532,7 @@ describe('levelOutcomes', () => {
 
       handleLevelWin();
 
+      expect(document.getElementById('nextLevelTitle').textContent).toBe('Level 1 complete!');
       expect(getHighScore()).toBe(800);
       expect(isHidden('levelNewBest')).toBe(false);
       expect(announced()).toBe('Level 1 complete! New best score: 800! Ready for the next challenge.');
