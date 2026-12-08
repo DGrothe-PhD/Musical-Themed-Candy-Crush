@@ -3,7 +3,7 @@
 import { setBoardControllerDeps } from './boardController.js';
 import { showElement, hideElement } from './utils.js';
 import { gameState } from './gameState.js';
-import { pauseTimerForModal, resumeTimerAfterModal } from './timer.js';
+import { pauseTimerForModal, resumeTimerAfterModal, pauseTimer, resumeTimer } from './timer.js';
 import * as dom from './domElements.js';
 import {
   showMenu,
@@ -217,6 +217,21 @@ function init() {
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY || event.key === null) {
       handleSavedGameChangedElsewhere();
+    }
+  });
+
+  // Pause the countdown while the tab is hidden (switched tab, locked phone)
+  let pausedByVisibility = false;
+  const levelInProgress = () =>
+    Boolean(dom.gameBoardContainer) &&
+    !dom.gameBoardContainer.classList.contains('hidden') &&
+    !gameState.levelComplete;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (levelInProgress() && pauseTimer(gameState)) pausedByVisibility = true;
+    } else {
+      if (pausedByVisibility && levelInProgress()) resumeTimer(gameState);
+      pausedByVisibility = false;
     }
   });
 }

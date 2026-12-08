@@ -64,9 +64,9 @@ button, select, input {
 }
 
 /* 7. Accessible Focus Styles (shared, but cell/game-specific in game.css) */
-button:focus,
-[tabindex]:focus,
-a:focus {
+button:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;
     box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
