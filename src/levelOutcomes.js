@@ -106,6 +106,8 @@ export function handleLevelWin() {
 
     // Show next level modal and ensure Next Level button is visible
     const nextLevelModal = document.getElementById('nextLevelModal');
+    const nextLevelTitle = document.getElementById('nextLevelTitle');
+    nextLevelTitle.textContent = `Level ${gameState.level} complete!`;
     const confirmNextLevelBtn = document.getElementById('confirmNextLevelBtn');
     showBonus('levelBonus', bonus.text);
     toggleNewBest('levelNewBest', beatBest);
