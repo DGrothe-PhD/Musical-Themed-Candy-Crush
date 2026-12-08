@@ -373,6 +373,34 @@
   opacity: 0.8;
 }
 
+#objective-counters > span.objective-counter-pulse {
+  animation: objectiveCounterPulse 360ms ease-out;
+  transform-origin: center;
+}
+
+@keyframes objectiveCounterPulse {
+  0%, 100% { transform: scale(1); }
+  45%      { transform: scale(1.2); }
+}
+
+#objective-counters > span.objective-counter-complete-pop {
+  animation: objectiveCounterCompletePop 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: center;
+}
+
+@keyframes objectiveCounterCompletePop {
+  0%, 100% { transform: scale(1); }
+  40%      { transform: scale(1.28); }
+  65%      { transform: scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #objective-counters > span.objective-counter-pulse,
+  #objective-counters > span.objective-counter-complete-pop {
+    animation: none !important;
+  }
+}
+
 /* =========================
    RESPONSIVE — TABLET & DESKTOP
    min-width: 768px
