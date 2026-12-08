@@ -246,7 +246,6 @@
 #otherTabGoHomeBtn {
   background: transparent;
   color: var(--color-primary-dark);
-  outline: none;
 }
 
 #cancelHomeBtn:hover,
@@ -261,14 +260,13 @@
   transform: translateY(-2px);
 }
 
-#cancelHomeBtn:focus,
-#cancelNextLevelBtn:focus,
-#cancelRestartBtn:focus,
-#gameOverHomeBtn:focus,
-#congratsHomeBtn:focus,
-#otherTabGoHomeBtn:focus {
+#cancelHomeBtn:focus-visible,
+#cancelNextLevelBtn:focus-visible,
+#cancelRestartBtn:focus-visible,
+#gameOverHomeBtn:focus-visible,
+#congratsHomeBtn:focus-visible,
+#otherTabGoHomeBtn:focus-visible {
   box-shadow: 0 0 0 3px #d1c4e9;
-  outline: none;
 }
 
 /* Narrow screens: stack the buttons full width, main button first. */
