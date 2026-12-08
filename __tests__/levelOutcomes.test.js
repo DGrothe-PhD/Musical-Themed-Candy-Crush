@@ -424,6 +424,7 @@ describe('levelOutcomes', () => {
       document.body.innerHTML = `
         <div id="sr-announcer"></div>
         <div id="nextLevelModal" class="modal hidden">
+          <h2 id="nextLevelTitle">Level Complete!</h2>
           <p id="levelNewBest" class="new-best hidden">New best score!</p>
         </div>
         <div id="gameOverModal" class="modal hidden">
