@@ -204,7 +204,7 @@ function updateScoreAndObjectives(scoreGained, matchedCounts, config) {
       gameState[key] = Math.max(0, gameState[key] - matchedCounts[obj.label]);
     }
   });
-  updateObjectiveCounters(document.getElementById('objective-counters'), config.objectives, gameState);
+  updateObjectiveCounters(document.getElementById('objective-counters'), config.objectives, gameState, true);
 }
 
 
