@@ -58,6 +58,7 @@
   border: none;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   width: 100%;
   height: 100dvh;
   margin: 0;
@@ -69,6 +70,10 @@
   gap: 0;
   overflow: hidden;
   background: linear-gradient(180deg, #f6f6fa 0%, #ede0ff 60%, #e8deff 100%);
+}
+
+body:has(.container.game-active) .site-footer {
+  display: none;
 }
 
 
@@ -85,7 +90,7 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  font-size: clamp(16px, 3vw, 24px);
+  font-size: clamp(12px, 3.2cqmin, 24px);
   touch-action: none;
   cursor: pointer;
   border-radius: 16px;
@@ -438,5 +443,38 @@
   #objective-counters > span {
     font-size: 1.05em;
     padding: 2px 6px;
+  }
+}
+
+@media (max-height: 500px) {
+  #score-moves-wrapper {
+    padding: 4px 8px;
+  }
+  .top-bar-custom {
+    margin-bottom: 4px;
+  }
+  .level-center,
+  #livesDisplay,
+  .home-btn {
+    padding: 4px 10px;
+    font-size: 0.82rem;
+  }
+  .moves-score-timer-row {
+    gap: 6px;
+  }
+  .moves-horizontal,
+  .score-horizontal,
+  .timer-horizontal {
+    padding: 3px 8px;
+    font-size: 0.82rem;
+  }
+  #totalScoreDisplay {
+    margin: 3px auto 0;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+  }
+  #objective-counters {
+    margin: 2px auto 4px;
+    padding: 4px 10px;
   }
 }
